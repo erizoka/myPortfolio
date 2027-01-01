@@ -1,11 +1,11 @@
 export const resume = [
   {
-    //TODO ver de talvez colocar o diploma pra ser exibido num modal clicando no icon
     type: "graduation",
     title: "Faculdade Descomplica",
     icon: ["fas", "graduation-cap"],
     date: "2023 - 2026",
     course: "Análise e Desenvolvimento de Sistemas",
+    driveFileId: "1P_w_v09WAL-PMO7FXOc24HnFY-xn2A3V",
     formationType: "Tecnólogo",
     description: `Formação tecnológica estruturada no ciclo completo de engenharia de software. 
     O currículo abrange desde a lógica de programação, estruturas de dados e desenvolvimento frontend 
@@ -147,8 +147,8 @@ export const resume = [
       {
         name: "Curso livre Web Design (HTML/CSS)",
         ch: 160,
-        certificationLink:
-          "https://www.linkedin.com/in/erica-esteves-de-freitas/overlay/1635484570933/single-media-viewer/?profileId=ACoAACXydOgBQ4C74HEbRKJYyv4E8X_lbVpFKeg",
+        archiveType: "drive",
+        driveFileId: "1UdDw9kmspdBHuIumtZ7Kt8q-UOxd4FAt",
       },
     ],
   },

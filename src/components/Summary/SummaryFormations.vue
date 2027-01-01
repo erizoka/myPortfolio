@@ -11,7 +11,9 @@
                     <v-card-text>{{ r.formationType }} | {{ r.date }}</v-card-text>
                 </v-card>
                 <v-card-text class="card-text">{{ r.description }}</v-card-text>
-                <icon class="chip-up" :icon="r.icon" style="color: #E21E80; font-size: 4dvh;" />
+                <CertificationModal :title="r.course" :driveFileId="r.driveFileId">
+                    <icon class="chip-up" :icon="r.icon" style="color: #E21E80; font-size: 4dvh;" />
+                </CertificationModal>
             </v-card>
 
             <v-menu location="bottom" v-else>
@@ -45,7 +47,12 @@
                     <div class="d-flex align-center justify-space-between" style="min-width: 250px; padding: 8px;">
                         <span class="pl-4">{{ c.name }}</span>
 
-                        <a :href="c.certificationLink" target="_blank" class="holographic-btn">
+                        <CertificationModal v-if="c.archiveType == 'drive'" :title="c.name"
+                            :driveFileId="c.driveFileId">
+                            <icon :icon="certificationIcon" class="cert-icon" />
+                        </CertificationModal>
+
+                        <a v-else :href="c.certificationLink" target="_blank" class="holographic-btn">
                             <icon :icon="c.isYoutube ? youtubeIcon : certificationIcon" class="cert-icon" />
                         </a>
                     </div>
@@ -57,6 +64,7 @@
 
 <script>
 import { resume } from './data';
+import CertificationModal from './CertificationModal.vue';
 
 export default {
     data() {
@@ -67,6 +75,7 @@ export default {
             youtubeIcon: ["fab", "youtube"],
         }
     },
+    components: { CertificationModal },
     methods: {
         getCargaHorasTotal(cursos) {
             if (!cursos) return 0;
@@ -119,6 +128,11 @@ export default {
     position: absolute;
     right: 2%;
     top: 5%;
+}
+
+.chip-up:hover {
+    transition: transform .7s cubic-bezier(0, 0, 0, 1);
+    transform: scale(1.07);
 }
 
 .chip-down {
